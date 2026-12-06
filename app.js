@@ -11,6 +11,20 @@ form.addEventListener('submit', function (event) {
 
   const item = document.createElement('li');
   item.textContent = title + ' | ' + location + ' | ' + priority + ' | Due ' + due;
+  const statusBtn = document.createElement('button');
+
+  statusBtn.textContent = 'Open';
+  statusBtn.className = 'status-btn';
+  statusBtn.addEventListener('click', function () {
+  if (statusBtn.textContent === 'Open') {
+    statusBtn.textContent = 'In Progress';
+  } else if (statusBtn.textContent === 'In Progress') {
+    statusBtn.textContent = 'Done';
+  } else {
+    statusBtn.textContent = 'Open';
+  }
+});
+  item.appendChild(statusBtn);
   list.appendChild(item);
 
   form.reset(); // clear the boxes for the next order
