@@ -14,14 +14,19 @@ form.addEventListener('submit', function (event) {
   const statusBtn = document.createElement('button');
 
   statusBtn.textContent = 'Open';
-  statusBtn.className = 'status-btn';
+
+  statusBtn.className = 'status-btn open';
+
   statusBtn.addEventListener('click', function () {
   if (statusBtn.textContent === 'Open') {
     statusBtn.textContent = 'In Progress';
+    statusBtn.className = 'status-btn in-progress';
   } else if (statusBtn.textContent === 'In Progress') {
     statusBtn.textContent = 'Done';
+    statusBtn.className = 'status-btn done';
   } else {
     statusBtn.textContent = 'Open';
+    statusBtn.className = 'status-btn open';
   }
 });
   item.appendChild(statusBtn);
