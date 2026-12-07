@@ -20,3 +20,5 @@
     .status-btn.in-progress { background: #f2994a; }
     .status-btn.done { background: #27ae60; }
     #counts { text-align: center; color: #555; }
+    .delete-btn { width: auto; padding: 6px 12px; font-size: 14px; background: #e74c3c; margin-left: 6px; }
+    .delete-btn:hover { background: #c0392b; }
