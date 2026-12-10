@@ -144,3 +144,12 @@ h2 {
 #orderList li div {
     flex-shrink: 0;
 }
+#orderList li .info {
+  flex-shrink: 1;
+}
+
+.desc {
+  font-size: 0.9em;
+  color: #666;
+  margin-top: 4px;
+}
