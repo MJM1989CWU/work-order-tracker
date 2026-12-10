@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <title>Work Order Tracker</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <h1>Work Order Tracker</h1>
   <form>
@@ -22,8 +24,19 @@
   </form>
 
   <h2>Work Orders</h2>
+  <div id="filters">
+    <label>Show
+      <select id="statusFilter">
+        <option value="All">All</option>
+        <option>Open</option>
+        <option>In Progress</option>
+        <option>Done</option>
+      </select>
+    </label>
+  </div>
   <p id="counts"></p>
   <ul id="orderList"></ul>
   <script src="app.js"></script>
 </body>
+
 </html>

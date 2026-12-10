@@ -2,6 +2,7 @@ const form = document.querySelector('form');
 const list = document.getElementById('orderList');
 const counts = document.getElementById('counts');
 const submitBtn = form.querySelector('button'); // NEW
+const statusFilter = document.getElementById('statusFilter');
 
 let orders = JSON.parse(localStorage.getItem('orders')) || [];
 let editingOrder = null; // NEW: which order we're editing (none yet)
@@ -11,9 +12,9 @@ function saveOrders() {
 }
 
 function updateCounts() {
-    const open = document.querySelectorAll('.status-btn.open').length;
-    const progress = document.querySelectorAll('.status-btn.in-progress').length;
-    const done = document.querySelectorAll('.status-btn.done').length;
+    const open = orders.filter(function (o) { return o.status === 'Open'; }).length;
+    const progress = orders.filter(function (o) { return o.status === 'In Progress'; }).length;
+    const done = orders.filter(function (o) { return o.status === 'Done'; }).length;
     counts.textContent = 'Open: ' + open + ' | In Progress: ' + progress + ' | Done: ' + done;
 }
 
@@ -105,10 +106,13 @@ function renderOrder(order) {
 function renderAll() {
     list.innerHTML = '';
     for (const order of orders) {
-        renderOrder(order);
+        if (statusFilter.value === 'All' || order.status === statusFilter.value) {
+            renderOrder(order);
+        }
     }
     updateCounts();
 }
+statusFilter.addEventListener('change', renderAll);
 
 renderAll();
 
