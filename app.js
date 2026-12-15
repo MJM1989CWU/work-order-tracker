@@ -3,6 +3,7 @@ const list = document.getElementById('orderList');
 const counts = document.getElementById('counts');
 const submitBtn = form.querySelector('button'); // NEW
 const statusFilter = document.getElementById('statusFilter');
+const searchBox = document.getElementById('search');
 
 let orders = JSON.parse(localStorage.getItem('orders')) || [];
 let editingOrder = null; // NEW: which order we're editing (none yet)
@@ -105,14 +106,18 @@ function renderOrder(order) {
 // NEW: wipe the list and redraw every order
 function renderAll() {
     list.innerHTML = '';
+    const term = searchBox.value.toLowerCase();
     for (const order of orders) {
-        if (statusFilter.value === 'All' || order.status === statusFilter.value) {
+        const statusMatch = statusFilter.value === 'All' || order.status === statusFilter.value;
+        const searchMatch = order.title.toLowerCase().includes(term);
+        if (statusMatch && searchMatch) {
             renderOrder(order);
         }
     }
     updateCounts();
 }
 statusFilter.addEventListener('change', renderAll);
+searchBox.addEventListener('input', renderAll);
 
 renderAll();
 
